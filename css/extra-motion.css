@@ -1,0 +1,268 @@
+html.motion-on .extra-magnetic {
+    translate: var(--mag-x,0px) var(--mag-y,0px);
+    transition: translate .38s var(--ease-out),transform .25s var(--ease-out),background-color .3s,color .3s,border-color .3s;
+}
+
+html.motion-on .extra-magnetic:hover {
+    transition-duration: .16s,.25s,.3s,.3s,.3s;
+}
+
+html.motion-on .extra-underline {
+    background-image: linear-gradient(currentColor,currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size .38s var(--ease-out);
+}
+
+html.motion-on .extra-underline:hover,
+html.motion-on .extra-underline:focus-visible,
+html.motion-on nav a[aria-current=page] .extra-underline {
+    background-size: 100% 1px;
+}
+
+html.motion-on .extra-underline-block {
+    position: relative;
+}
+
+html.motion-on .extra-underline-block::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s var(--ease-out);
+    pointer-events: none;
+}
+
+html.motion-on .extra-underline-block:hover::after,
+html.motion-on .extra-underline-block:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.extra-scramble {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+}
+
+.extra-scramble-visual {
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+html.motion-on .extra-scrambling .extra-scramble-original {
+    visibility: hidden;
+}
+
+html:not(.motion-on) .extra-scramble-visual {
+    display: none;
+}
+
+.extra-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 24;
+    opacity: 0;
+    transform: translate(-100px,-100px);
+    transition: opacity .18s,width .25s,height .25s,background .25s;
+}
+
+html.motion-on .extra-cursor.extra-visible {
+    opacity: .78;
+}
+
+html.motion-on .extra-cursor.extra-hot {
+    width: 48px;
+    height: 48px;
+    background: color-mix(in srgb,var(--accent) 10%,transparent);
+}
+
+.extra-morph {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(ellipse at 30% 30%,#ef754c31,#ef754c0a 70%);
+    border: 1px solid #ef754c30;
+    border-radius: 45% 55% 60% 40% / 55% 40% 60% 45%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+}
+
+html.motion-on .extra-morph {
+    opacity: 1;
+    animation: extra-morph 9s ease-in-out infinite alternate;
+}
+
+@keyframes extra-morph {
+    0% {
+        border-radius: 45% 55% 60% 40% / 55% 40% 60% 45%;
+        rotate: -15deg;
+        scale: .92;
+    }
+
+    50% {
+        border-radius: 65% 35% 30% 70% / 40% 65% 35% 60%;
+        rotate: 8deg;
+        scale: 1.05;
+    }
+
+    100% {
+        border-radius: 35% 65% 65% 35% / 65% 35% 65% 35%;
+        rotate: 25deg;
+        scale: .97;
+    }
+}
+
+@media (hover:hover) and (pointer:fine) {
+    html.motion-on[data-extra-level="2"] .image-zoom img,
+    html.motion-on[data-extra-level="3"] .image-zoom img {
+        clip-path: inset(0 round 0);
+        transition: clip-path .55s var(--ease-out),transform .75s var(--ease-out),filter .5s;
+    }
+
+    html.motion-on[data-extra-level="2"] .image-zoom:hover img,
+    html.motion-on[data-extra-level="3"] .image-zoom:hover img {
+        clip-path: inset(5% 3% round 14px);
+        transform: scale(1.1);
+    }
+}
+
+.extra-marquee {
+    display: block;
+    overflow: hidden;
+    min-width: 0;
+    max-width: 78%;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.extra-marquee-track {
+    display: none;
+    width: max-content;
+}
+
+.extra-marquee-track > span {
+    display: inline-block;
+    padding-right: 32px;
+}
+
+html.motion-on .extra-marquee-track {
+    display: flex;
+    animation: extra-marquee 13s linear infinite;
+}
+
+html.motion-on .extra-marquee-original {
+    display: none;
+}
+
+@keyframes extra-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.extra-particle,
+.extra-ripple {
+    position: fixed;
+    pointer-events: none;
+    z-index: 23;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.extra-particle {
+    width: 5px;
+    height: 5px;
+}
+
+.extra-ripple {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--accent);
+    background: transparent;
+}
+
+html.motion-on[data-extra-level="3"] .tile:not(:hover),
+html.motion-on[data-extra-level="3"] .content-card:not(:hover),
+html.motion-on[data-extra-level="3"] .interest-card:not(:hover) {
+    transition: transform .65s cubic-bezier(.22,1.55,.45,1),box-shadow .45s,border-color .35s;
+}
+
+@property --extra-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+html.motion-on[data-extra-level="3"] :is(.tile,.content-card,.interest-card)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: conic-gradient(from var(--extra-angle),transparent 0 35%,#ef754c 45%,#f2b79e 51%,transparent 65% 100%);
+    mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+    animation: extra-border 2.6s linear infinite;
+    animation-play-state: paused;
+}
+
+html.motion-on[data-extra-level="3"] :is(.tile,.content-card,.interest-card):is(:hover,:focus-visible)::after {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+@keyframes extra-border {
+    to {
+        --extra-angle: 360deg;
+    }
+}
+
+.extra-count-visual {
+    font-variant-numeric: tabular-nums;
+}
+
+html:not(.motion-on) .extra-cursor,
+html:not(.motion-on) .extra-particle,
+html:not(.motion-on) .extra-ripple {
+    display: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .extra-cursor,
+    .extra-particle,
+    .extra-ripple {
+        display: none !important;
+    }
+}
+
+html.motion-on nav a:hover .extra-underline,
+html.motion-on nav a:focus-visible .extra-underline {
+    background-size: 100% 1px;
+}
+
+html.motion-on .extra-scrambling .extra-scramble-original {
+    visibility: visible;
+    color: transparent;
+}

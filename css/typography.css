@@ -1,0 +1,288 @@
+:root {
+    --font-ui: Arial, "Arimo", "Noto Sans", sans-serif;
+    --font-editorial: "Times New Roman", "Tinos", "Noto Serif", serif;
+}
+
+body {
+    font-family: var(--font-ui);
+    font-kerning: normal;
+    letter-spacing: normal;
+    line-height: 1.68;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: -.015em;
+    line-height: 1.24;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.hero h1,
+.page-heading h1 {
+    letter-spacing: -.025em;
+    line-height: 1.14;
+    max-width: 100%;
+}
+
+.hero h1 span,
+.page-heading h1 span,
+.section-head h2 span,
+.contact-card h2 span,
+.about-strip em {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    letter-spacing: normal;
+    line-height: inherit;
+}
+
+.restored-quote p,
+.side-bottom p {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    letter-spacing: normal;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.restored-quote p {
+    font-size: clamp(23px,2.7vw,34px);
+    margin-bottom: 12px;
+    max-width: 100%;
+}
+
+.brand-mark,
+.art-letter,
+.big-icon,
+.restored-list>article>b,
+.restored-list>article>span {
+    font-family: var(--font-editorial);
+}
+
+.brand b {
+    letter-spacing: normal;
+    line-height: 1.3;
+}
+
+.brand small,
+.nav-label,
+.side-bottom small,
+.topline,
+.eyebrow,
+.hero-note,
+.art-top,
+.art-bottom,
+.tile-top,
+figcaption,
+.footer,
+.interest-card>span {
+    font-family: var(--font-ui);
+    letter-spacing: .075em;
+    line-height: 1.6;
+}
+
+.content-card h3 {
+    line-height: 1.3;
+}
+
+.content-card p,
+.restored-intro,
+.restored-section>p,
+.interest-card p {
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+}
+
+.tile p {
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.contact-card h2,
+.sport-feature h2 {
+    line-height: 1.12;
+}
+
+.main,
+.hero-copy,
+.section-head>div,
+.section-head>p,
+.restored-quote>div,
+.content-card>div,
+.interest-card,
+.feature-copy,
+.contact-card,
+.contact-form,
+.sport-feature>div,
+.gallery figure,
+.tile {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.hero {
+    grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr);
+}
+
+.feature {
+    grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+}
+
+.contact-layout {
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+}
+
+.school-story-grid {
+    grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+}
+
+.tiles {
+    grid-template-columns: minmax(0,1.15fr) repeat(2,minmax(0,1fr)) minmax(0,.95fr);
+}
+
+.restored-quote {
+    overflow-wrap: break-word;
+}
+
+.restored-contact-link strong {
+    overflow-wrap: anywhere;
+}
+
+.extra-scramble-visual {
+    inset: -.14em -.04em -.16em;
+    padding: .14em .04em .16em;
+    font: inherit;
+    letter-spacing: inherit;
+}
+
+.expansion-section {
+    margin: 48px 0;
+}
+
+.expansion-section .section-head {
+    margin-bottom: 12px;
+}
+
+.expansion-intro {
+    max-width: 75ch;
+    color: var(--muted);
+}
+
+.expansion-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.expansion-card {
+    padding: clamp(22px,3vw,34px);
+}
+
+.expansion-card h3 {
+    font-size: clamp(20px,2vw,26px);
+    margin-top: 12px;
+}
+
+.expansion-card p {
+    margin-top: 14px;
+}
+
+.expansion-card:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+}
+
+.expansion-card:last-child:nth-child(odd) p {
+    max-width: 85ch;
+}
+
+@media (max-width:1150px) {
+    .tiles {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width:760px) {
+    .hero,
+    .feature,
+    .contact-layout,
+    .school-story-grid,
+    .expansion-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .hero h1 {
+        font-size: clamp(43px,11.5vw,76px);
+    }
+
+    .page-heading h1 {
+        font-size: clamp(38px,10vw,65px);
+    }
+
+    .section-head h2,
+    .achievements>div:first-child h2 {
+        font-size: clamp(28px,7vw,34px);
+    }
+
+    .restored-quote p {
+        font-size: 24px;
+    }
+
+    .expansion-section {
+        margin: 36px 0;
+    }
+
+    .expansion-card:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .content-card p,
+    .interest-card p,
+    .restored-section>p {
+        font-size: 15px;
+    }
+
+    .section-head {
+        align-items: flex-start;
+    }
+
+    .hero-note {
+        gap: 10px;
+    }
+}
+
+@media (max-width:400px) {
+    .tiles {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .about-strip h2 {
+        min-width: 0;
+    }
+
+    .contact-card h2 {
+        font-size: clamp(44px,13vw,60px);
+    }
+}
+
+.content-card.restored-quote p {
+    font-family: var(--font-editorial);
+    font-size: clamp(24px,2.7vw,34px);
+    line-height: 1.5;
+    letter-spacing: normal;
+    overflow-wrap: break-word;
+}
+
+@media (max-width:760px) {
+    .content-card.restored-quote p {
+        font-size: 24px;
+    }
+}
